@@ -43,7 +43,7 @@ jobs:
           - os: ubuntu-22.04
             platform: linux
             script: dist:linux
-          - os: macos-14
+          - os: macos-15
             platform: macos
             script: dist:mac
     runs-on: ${{ matrix.os }}
@@ -86,6 +86,7 @@ jobs:
         run: |
           chmod +x outputs/portable/PetsUtility-Linux.AppImage
           outputs/portable/PetsUtility-Linux.AppImage --appimage-extract
+          node scripts/check-distribution.cjs squashfs-root/resources
           cd squashfs-root
           xvfb-run -a ./AppRun --no-sandbox --smoke-test
       - name: Verify packaged universal macOS application
@@ -95,6 +96,7 @@ jobs:
         run: |
           app=$(find outputs/portable/mac-universal -maxdepth 1 -name '*.app' -print -quit)
           test -n "$app"
+          node scripts/check-distribution.cjs "$app/Contents/Resources"
           archs=$(lipo -archs "$app/Contents/MacOS/Pets Utility")
           echo "$archs"
           echo "$archs" | grep x86_64
