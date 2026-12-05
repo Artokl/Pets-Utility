@@ -1,0 +1,34 @@
+{
+  "name": "pets-utility",
+  "version": "0.8.0",
+  "description": "Animated desktop pets with configurable reactions to Codex activity",
+  "author": "Artokl",
+  "main": "main.cjs",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "start": "electron .",
+    "smoke": "electron . --smoke-test",
+    "dist:linux": "electron-builder --linux AppImage --x64 --publish never",
+    "dist:mac": "electron-builder --mac dmg --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.artokl.petsutility",
+    "productName": "Pets Utility",
+    "directories": {"output": "../outputs/portable"},
+    "files": ["main.cjs", "preload.cjs", "model.cjs", "renderer/**", "package.json"],
+    "extraResources": [
+      {"from": "../app/assets", "to": "assets", "filter": ["pets-utility-paw.png"]},
+      {"from": "../app/library", "to": "library", "filter": ["catalog.json", "BRIDGE.md", "pets/codex/**", "pets/dewey/**", "pets/fireball/**", "pets/hoots/**", "pets/rocky/**", "pets/seedy/**", "pets/stacky/**", "pets/bsod/**", "pets/null-signal/**"]},
+      {"from": "../app/settings.default.json", "to": "settings.default.json"}
+    ],
+    "linux": {"target": "AppImage", "category": "Utility", "icon": "../app/assets/pets-utility-paw.png", "artifactName": "PetsUtility-Linux.AppImage"},
+    "mac": {"target": "dmg", "category": "public.app-category.utilities", "icon": "../app/assets/pets-utility-paw.png", "identity": "-", "hardenedRuntime": true, "entitlements": "entitlements.mac.plist", "entitlementsInherit": "entitlements.mac.plist", "notarize": false, "artifactName": "PetsUtility-macOS.dmg"},
+    "dmg": {"sign": false},
+    "publish": null
+  }
+}

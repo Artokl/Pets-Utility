@@ -1,0 +1,4 @@
+using System;using System.Linq;using System.IO;
+namespace ShifrDesk {static class UniversalMotionTests {public static void Run(string root,Action<bool,string> check){string[] keys={"climb-up","climb-down","joy"};var library=new PetLibrary(root);bool valid=true;foreach(var entry in library.Entries.Where(p=>!p.IsCustom)){var atlas=new Atlas();atlas.Load(entry.FullPath);foreach(string key in keys)for(int ms=0;ms<5000;ms+=137)if(atlas.Frame(key,ms)==null)valid=false;}check(valid&&keys.All(k=>AnimationInfo.All.Any(a=>a.Key==k)),"Universal ascent, descent and joy render from every stock pet without personal sprite strips");var work=MotionPose.For("running",225);check(work.Y==0&&work.Angle==0&&work.Scale==1,"Universal motion effects leave the working laptop unchanged");check(MotionPose.For("joy",450).Y<0&&MotionPose.For("climb-up",225).Y==-MotionPose.For("climb-down",225).Y,"Joy rises and opposite vertical motions have opposite movement");}}
+
+}

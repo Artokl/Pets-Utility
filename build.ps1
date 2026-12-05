@@ -8,7 +8,17 @@ $sources=Get-ChildItem (Join-Path $PSScriptRoot 'app/src') -Filter '*.cs' | ForE
 & (Join-Path $framework 'csc.exe') /nologo /target:winexe /utf8output /optimize+ ('/out:'+(Join-Path $Destination 'PetsUtility.exe')) ('/win32icon:'+(Join-Path $PSScriptRoot 'app/assets/pets-utility-paw.ico')) @references @sources
 if($LASTEXITCODE -ne 0){throw 'Compilation failed'}
 Copy-Item (Join-Path $PSScriptRoot 'app/assets') $Destination -Recurse -Force
-foreach($folder in @('library','animations')){if(!(Test-Path (Join-Path $Destination $folder))){Copy-Item (Join-Path $PSScriptRoot ('app/'+$folder)) $Destination -Recurse}}
+if(!(Test-Path (Join-Path $Destination 'library'))){
+  $library=Join-Path $Destination 'library'
+  New-Item -ItemType Directory -Path $library -Force | Out-Null
+  foreach($name in @('catalog.json','BRIDGE.md')){Copy-Item (Join-Path $PSScriptRoot ('app/library/'+$name)) $library}
+  foreach($id in @('codex','dewey','fireball','hoots','rocky','seedy','stacky','bsod','null-signal')){
+    $target=Join-Path $library ('pets/'+$id)
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Copy-Item (Join-Path $PSScriptRoot ('app/library/pets/'+$id+'/spritesheet.png')) $target
+  }
+}
+New-Item -ItemType Directory -Path (Join-Path $Destination 'animations') -Force | Out-Null
 if(!(Test-Path (Join-Path $Destination 'settings.json'))){Copy-Item (Join-Path $PSScriptRoot 'app/settings.default.json') (Join-Path $Destination 'settings.json')}
 if(Test-Path (Join-Path $PSScriptRoot 'README.md')){Copy-Item (Join-Path $PSScriptRoot 'README.md') $Destination -Force}
 Write-Output ('Built '+(Join-Path $Destination 'PetsUtility.exe'))

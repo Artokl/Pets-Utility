@@ -66,6 +66,7 @@ namespace ShifrDesk {
    Check(AnimationInfo.Find("running").Durations.Sum()==820&&AnimationInfo.Find("running-right").Durations.Sum()==1060,"Idle slowdown preserves working and walking speeds");
    FailureTests.Run(Check);
    UpdateTests.Run(root,temp,Check);
+   UniversalMotionTests.Run(root,Check);
    ExtensionTests.Run(temp,Check);
    DirectionalTests.Run(temp,Check);
    AssetReloadTests.Run(root,temp,Check);

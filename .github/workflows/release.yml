@@ -1,4 +1,4 @@
-name: Windows build and release
+name: Build Windows, Linux and macOS
 on:
   push:
     branches: [main, master]
@@ -9,9 +9,13 @@ permissions:
 jobs:
   windows:
     runs-on: windows-2022
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Build and verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build and verify Windows
         shell: pwsh
         run: |
           ./build.ps1
@@ -19,36 +23,114 @@ jobs:
           $test=Start-Process (Join-Path $app 'PetsUtility.exe') '--self-test' -WorkingDirectory $app -WindowStyle Hidden -Wait -PassThru
           Get-Content (Join-Path $app 'self-test-report.json')
           if($test.ExitCode -ne 0){throw 'Self-tests failed'}
-      - name: Package clean release
-        shell: pwsh
-        run: ./package.ps1
-      - name: Validate release tag
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          node scripts/check-distribution.cjs $app
+      - name: Package clean Windows release
         shell: pwsh
         run: |
-          if($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$'){throw 'Invalid release tag'}
+          ./package.ps1
           $version=(Get-Item outputs/PetsUtility/PetsUtility.exe).VersionInfo.FileVersion -replace '\.0$',''
-          if($env:RELEASE_TAG -ne ('v'+$version)){throw 'Tag and assembly version differ'}
+          Copy-Item "outputs/PetsUtility-$version-Windows.zip" outputs/PetsUtility-Windows.zip
+          if($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne ('v'+$version)){throw 'Tag and assembly version differ'}
       - uses: actions/upload-artifact@v4
         with:
           name: windows-release
+          path: outputs/PetsUtility-*.zip
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux
+            script: dist:linux
+          - os: macos-14
+            platform: macos
+            script: dist:mac
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      PETS_SMOKE_OUTPUT: ${{ github.workspace }}/outputs/smoke-${{ matrix.platform }}.png
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install pinned dependencies
+        working-directory: portable
+        run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --frozen-lockfile
+          pnpm exec install-electron --no
+      - name: Verify model and clean defaults
+        working-directory: portable
+        run: |
+          pnpm test
+          node ../scripts/check-distribution.cjs ../app
+      - name: Smoke test Linux UI
+        if: matrix.platform == 'linux'
+        working-directory: portable
+        timeout-minutes: 3
+        run: xvfb-run -a pnpm exec electron . --no-sandbox --smoke-test
+      - name: Smoke test macOS UI
+        if: matrix.platform == 'macos'
+        working-directory: portable
+        timeout-minutes: 3
+        run: pnpm exec electron . --smoke-test
+      - name: Build native artifact
+        working-directory: portable
+        run: pnpm run ${{ matrix.script }}
+      - name: Verify packaged Linux application
+        if: matrix.platform == 'linux'
+        timeout-minutes: 3
+        run: |
+          chmod +x outputs/portable/PetsUtility-Linux.AppImage
+          outputs/portable/PetsUtility-Linux.AppImage --appimage-extract
+          cd squashfs-root
+          xvfb-run -a ./AppRun --no-sandbox --smoke-test
+      - name: Verify packaged universal macOS application
+        if: matrix.platform == 'macos'
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          app=$(find outputs/portable/mac-universal -maxdepth 1 -name '*.app' -print -quit)
+          test -n "$app"
+          archs=$(lipo -archs "$app/Contents/MacOS/Pets Utility")
+          echo "$archs"
+          echo "$archs" | grep x86_64
+          echo "$archs" | grep arm64
+          "$app/Contents/MacOS/Pets Utility" --smoke-test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshot-${{ matrix.platform }}
+          path: outputs/smoke-${{ matrix.platform }}.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}-release
           path: |
-            outputs/PetsUtility-*-Windows.zip
-            outputs/SHA256SUMS.txt
+            outputs/portable/*.AppImage
+            outputs/portable/*.dmg
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: windows
+    needs: [windows, portable]
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: windows-release
-      - name: Publish release
+          pattern: '*-release'
+          merge-multiple: true
+      - name: Verify three platforms and publish
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$RELEASE_TAG" PetsUtility-*-Windows.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Pets Utility ${RELEASE_TAG#v}" --generate-notes
+        shell: bash
+        run: |
+          test -f PetsUtility-Windows.zip
+          test -f PetsUtility-Linux.AppImage
+          test -f PetsUtility-macOS.dmg
+          sha256sum PetsUtility-*.zip PetsUtility-Linux.AppImage PetsUtility-macOS.dmg > SHA256SUMS.txt
+          gh release create "$RELEASE_TAG" PetsUtility-*.zip PetsUtility-Linux.AppImage PetsUtility-macOS.dmg SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Pets Utility ${RELEASE_TAG#v}" --notes "Только штатные питомцы Codex, универсальные движения и расширенные настройки. Windows ZIP, Linux x64 AppImage (X11/XWayland), macOS Universal DMG. На macOS для первой установки может потребоваться «Открыть всё равно» в настройках безопасности; Developer ID/notarization отсутствуют. Автоматическая связка с Mini в переносимой оболочке не реализована."

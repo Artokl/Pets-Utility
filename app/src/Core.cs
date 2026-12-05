@@ -51,9 +51,16 @@ namespace ShifrDesk {
    new AnimationInfo("failed","Неудача","Реакция выбранного питомца на прерывание ответа или ошибку. Ошибка одной команды не означает провал всего ответа.",5,8,140,240),
    new AnimationInfo("waiting","Ждёт тебя","Анимация ожидания решения пользователя. Сейчас включается вручную: надёжное автоматическое ожидание разрешения ещё не подключено.",6,6,150,260),
    new AnimationInfo("running","Работа","Рабочая анимация выбранного питомца. Цикл продолжается до конца активного ответа.",7,6,120,220),
-   new AnimationInfo("review","Размышление / результат","Анимация выбранного питомца для готового результата или короткой реакции на событие размышления. Обычная пауза между инструментами не включает её.",8,6,150,280)
+   new AnimationInfo("review","Размышление / результат","Анимация выбранного питомца для готового результата или короткой реакции на событие размышления. Обычная пауза между инструментами не включает её.",8,6,150,280),
+   new AnimationInfo("climb-up","Подъём","Вертикальный шаг на основе кадров движения выбранного питомца. Подходит для перетаскивания вверх.",1,8,120,220),
+   new AnimationInfo("climb-down","Спуск","Вертикальный шаг на основе кадров движения выбранного питомца. Подходит для перетаскивания вниз.",2,8,120,220),
+   new AnimationInfo("joy","Радость","Праздничный прыжок на основе собственных кадров выбранного питомца.",4,5,140,280)
   };
   public static AnimationInfo Find(string key){return All.FirstOrDefault(x=>x.Key==key)??All[0];}
+ }
+ public class MotionPose {
+  public double Y,Angle,Scale=1;
+  public static MotionPose For(string key,double milliseconds){double phase=(milliseconds%900)/900,beat=Math.Sin(phase*Math.PI*2);var pose=new MotionPose();if(key=="climb-up"||key=="climb-down"){pose.Y=(key=="climb-up"?-1:1)*3*beat;pose.Angle=3*beat;}else if(key=="joy"){pose.Y=-10*Math.Pow(Math.Sin(Math.PI*phase),2);pose.Angle=4*beat;pose.Scale=1+.025*Math.Sin(Math.PI*phase);}return pose;}
  }
  public class TriggerInfo {
   public string Key,Title,Explanation;public TriggerInfo(string k,string t,string d){Key=k;Title=t;Explanation=d;}

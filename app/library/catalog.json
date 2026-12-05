@@ -72,14 +72,6 @@
       "IsCustom": false,
       "SpriteFile": "pets/null-signal/spritesheet.png",
       "Source": "Codex"
-    },
-    {
-      "Id": "shifr",
-      "Name": "Шифр",
-      "Description": "Персонаж Pets Utility с рабочей анимацией и стандартными движениями подъёма, спуска и радости.",
-      "IsCustom": false,
-      "SpriteFile": "pets/shifr/spritesheet.png",
-      "Source": "Pets Utility"
     }
   ]
 }

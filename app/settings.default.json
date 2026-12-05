@@ -34,31 +34,6 @@
     "idle": "idle"
   },
   "NativeBottomOffset": 0,
-  "CustomAnimations": [
-    {
-      "Id": "anim_shifr_climb_up_v1",
-      "Name": "Карабканье вверх",
-      "PetId": "shifr",
-      "SpriteFile": "anim_shifr_climb_up_v1.png",
-      "Count": 8,
-      "FrameMilliseconds": 120
-    },
-    {
-      "Id": "anim_shifr_climb_down_v1",
-      "Name": "Спуск вниз",
-      "PetId": "shifr",
-      "SpriteFile": "anim_shifr_climb_down_v1.png",
-      "Count": 8,
-      "FrameMilliseconds": 140
-    },
-    {
-      "Id": "anim_shifr_joy_v1",
-      "Name": "Радость",
-      "PetId": "shifr",
-      "SpriteFile": "anim_shifr_joy_v1.png",
-      "Count": 8,
-      "FrameMilliseconds": 110
-    }
-  ],
+  "CustomAnimations": [],
   "MoveMiniWithPet": true
 }

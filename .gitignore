@@ -3,3 +3,5 @@
 *.user
 *.log
 .DS_Store
+node_modules/
+/portable/work/

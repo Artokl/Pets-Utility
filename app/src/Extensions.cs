@@ -15,7 +15,7 @@ namespace ShifrDesk {
  public class CustomAnimation {
   public string Id {get;set;} public string Name {get;set;} public string PetId {get;set;} public string SpriteFile {get;set;}
   public int Count {get;set;} public int FrameMilliseconds {get;set;}
-  public AnimationInfo Info(){return new AnimationInfo(Id,Name,StandardMotions.Contains(Id)?"Стандартная анимация библиотеки Шифра.":"Свои кадры выбранного питомца.",-1,Count,FrameMilliseconds,FrameMilliseconds);}
+  public AnimationInfo Info(){return new AnimationInfo(Id,Name,StandardMotions.Contains(Id)?"Дополнительная анимация питомца.":"Свои кадры выбранного питомца.",-1,Count,FrameMilliseconds,FrameMilliseconds);}
  }
  public class AnimationStore {
   public string Root;public string Error="";

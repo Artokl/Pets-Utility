@@ -1,0 +1,10 @@
+'use strict';
+let state;const canvas=document.querySelector('#pet'),painter=new SpritePainter(canvas);window.__qa={frames:0};
+window.pets.onState(value=>{state=value;});window.pets.invoke('snapshot').then(value=>{state=value;});
+function paint(){if(painter.draw(state))window.__qa.frames++;requestAnimationFrame(paint);}requestAnimationFrame(paint);
+canvas.addEventListener('pointerenter',()=>window.pets.invoke('hover'));
+canvas.addEventListener('pointerdown',event=>{if(event.button!==0)return;canvas.setPointerCapture(event.pointerId);window.pets.invoke('drag-start');});
+canvas.addEventListener('pointerup',()=>window.pets.invoke('drag-end'));
+canvas.addEventListener('lostpointercapture',()=>window.pets.invoke('drag-end'));
+canvas.addEventListener('dblclick',()=>window.pets.invoke('show-panel'));
+canvas.addEventListener('contextmenu',event=>{event.preventDefault();window.pets.invoke('show-panel');});
