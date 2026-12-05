@@ -1,0 +1,64 @@
+{
+  "Welcome": true,
+  "Auto": true,
+  "Top": -10000,
+  "ThinkBetweenTools": false,
+  "SourcePath": "",
+  "Scenes": [],
+  "Topmost": true,
+  "Rules": [],
+  "HoverJump": true,
+  "FollowCursor": true,
+  "Left": -10000,
+  "NativeWindowHandle": 0,
+  "PetName": "Codex",
+  "NativeDockEnabled": true,
+  "Size": 176,
+  "Opacity": 1,
+  "SelectedPetId": "codex",
+  "NativeProcessId": 0,
+  "NativeRightOffset": 0,
+  "Bindings": {
+    "waiting": "waiting",
+    "failed": "failed",
+    "drag-down": "idle",
+    "ready": "review",
+    "drag-up": "idle",
+    "working": "running",
+    "drag-left": "running-left",
+    "hover": "jumping",
+    "drag-right": "running-right",
+    "click": "waving",
+    "greeting": "waving",
+    "thinking": "review",
+    "idle": "idle"
+  },
+  "NativeBottomOffset": 0,
+  "CustomAnimations": [
+    {
+      "Id": "anim_shifr_climb_up_v1",
+      "Name": "Карабканье вверх",
+      "PetId": "shifr",
+      "SpriteFile": "anim_shifr_climb_up_v1.png",
+      "Count": 8,
+      "FrameMilliseconds": 120
+    },
+    {
+      "Id": "anim_shifr_climb_down_v1",
+      "Name": "Спуск вниз",
+      "PetId": "shifr",
+      "SpriteFile": "anim_shifr_climb_down_v1.png",
+      "Count": 8,
+      "FrameMilliseconds": 140
+    },
+    {
+      "Id": "anim_shifr_joy_v1",
+      "Name": "Радость",
+      "PetId": "shifr",
+      "SpriteFile": "anim_shifr_joy_v1.png",
+      "Count": 8,
+      "FrameMilliseconds": 110
+    }
+  ],
+  "MoveMiniWithPet": true
+}

@@ -1,0 +1,5 @@
+/outputs/
+/work/
+*.user
+*.log
+.DS_Store

@@ -1,0 +1,9 @@
+using System;using System.IO;using System.Linq;using System.Windows.Media;using System.Windows.Media.Imaging;
+namespace ShifrDesk {
+ static class AssetReloadTests {
+  static byte[] Pixels(ImageSource source){var bitmap=new FormatConvertedBitmap((BitmapSource)source,PixelFormats.Bgra32,null,0);byte[] p=new byte[bitmap.PixelWidth*bitmap.PixelHeight*4];bitmap.CopyPixels(p,bitmap.PixelWidth*4,0);return p;}
+  public static void Run(string root,string temp,Action<bool,string> check){string path=Path.Combine(temp,"reload-"+Guid.NewGuid().ToString("N")+".png");File.Copy(Path.Combine(root,"assets/spritesheet.png"),path);var original=new Atlas();original.Load(path);byte[] first=Pixels(original.Frames[7,1]);int w,h;byte[] image;using(var file=File.OpenRead(path)){var b=new FormatConvertedBitmap(new PngBitmapDecoder(file,BitmapCreateOptions.PreservePixelFormat,BitmapCacheOption.OnLoad).Frames[0],PixelFormats.Bgra32,null,0);w=b.PixelWidth;h=b.PixelHeight;image=new byte[w*h*4];b.CopyPixels(image,w*4,0);}int pixel=((7*208+145)*w+192+110)*4;image[pixel]=220;image[pixel+1]=20;image[pixel+2]=240;image[pixel+3]=255;var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(w,h,96,96,PixelFormats.Bgra32,null,image,w*4)));using(var file=File.Create(path))encoder.Save(file);
+   var reloaded=new Atlas();reloaded.Load(path);byte[] second=Pixels(reloaded.Frames[7,1]);check(!first.SequenceEqual(second),"Replacing the same atlas path loads fresh pixels while the old atlas remains alive");int local=(145*192+110)*4;check(second[local]==220&&second[local+1]==20&&second[local+2]==240&&second[local+3]==255,"Renderer receives the exact replacement pixel instead of a cached image");check(Pixels(original.Frames[7,1]).SequenceEqual(first),"Loading replacement artwork does not mutate an already displayed frame");check(!reloaded.StaticWorkingBase,"Working-base diagnostic inspects the actual decoded frames");GC.KeepAlive(original);
+  }
+ }
+}

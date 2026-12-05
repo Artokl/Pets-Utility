@@ -1,0 +1,85 @@
+{
+  "Version": 1,
+  "Pets": [
+    {
+      "Id": "codex",
+      "Name": "Codex",
+      "Description": "The original Codex companion.",
+      "IsCustom": false,
+      "SpriteFile": "pets/codex/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "dewey",
+      "Name": "Dewey",
+      "Description": "A calm companion for focused workspace days",
+      "IsCustom": false,
+      "SpriteFile": "pets/dewey/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "fireball",
+      "Name": "Fireball",
+      "Description": "Hot path energy for fast iteration.",
+      "IsCustom": false,
+      "SpriteFile": "pets/fireball/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "hoots",
+      "Name": "Hoots",
+      "Description": "A sharp-eyed owl for polished work in a blink.",
+      "IsCustom": false,
+      "SpriteFile": "pets/hoots/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "rocky",
+      "Name": "Rocky",
+      "Description": "A steady rock for when the inbox gets out of control",
+      "IsCustom": false,
+      "SpriteFile": "pets/rocky/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "seedy",
+      "Name": "Seedy",
+      "Description": "Small green shoots for new ideas.",
+      "IsCustom": false,
+      "SpriteFile": "pets/seedy/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "stacky",
+      "Name": "Stacky",
+      "Description": "A balanced stack for deep work.",
+      "IsCustom": false,
+      "SpriteFile": "pets/stacky/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "bsod",
+      "Name": "BSOD",
+      "Description": "A tiny blue-screen gremlin.",
+      "IsCustom": false,
+      "SpriteFile": "pets/bsod/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "null-signal",
+      "Name": "Null Signal",
+      "Description": "Quiet signal from the void.",
+      "IsCustom": false,
+      "SpriteFile": "pets/null-signal/spritesheet.png",
+      "Source": "Codex"
+    },
+    {
+      "Id": "shifr",
+      "Name": "Шифр",
+      "Description": "Персонаж Pets Utility с рабочей анимацией и стандартными движениями подъёма, спуска и радости.",
+      "IsCustom": false,
+      "SpriteFile": "pets/shifr/spritesheet.png",
+      "Source": "Pets Utility"
+    }
+  ]
+}

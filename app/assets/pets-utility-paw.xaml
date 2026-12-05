@@ -1,0 +1,11 @@
+<DrawingImage xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <DrawingImage.Drawing>
+    <DrawingGroup>
+      <GeometryDrawing Brush="#BDA8FF"><GeometryDrawing.Geometry><EllipseGeometry Center="30.5,44" RadiusX="10.5" RadiusY="13"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#BDA8FF"><GeometryDrawing.Geometry><EllipseGeometry Center="56.5,31.5" RadiusX="10.5" RadiusY="13.5"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#BDA8FF"><GeometryDrawing.Geometry><EllipseGeometry Center="84.5,39.5" RadiusX="10.5" RadiusY="13.5"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#BDA8FF"><GeometryDrawing.Geometry><EllipseGeometry Center="104,56" RadiusX="9" RadiusY="12"/></GeometryDrawing.Geometry></GeometryDrawing>
+      <GeometryDrawing Brush="#BDA8FF"><GeometryDrawing.Geometry><EllipseGeometry Center="67,84" RadiusX="30" RadiusY="22"/></GeometryDrawing.Geometry></GeometryDrawing>
+    </DrawingGroup>
+  </DrawingImage.Drawing>
+</DrawingImage>
