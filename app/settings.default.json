@@ -35,5 +35,7 @@
   },
   "NativeBottomOffset": 0,
   "CustomAnimations": [],
-  "MoveMiniWithPet": true
+  "MoveMiniWithPet": true,
+  "AutoCheckUpdates": true,
+  "LastSeenAppVersion": ""
 }

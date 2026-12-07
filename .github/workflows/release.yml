@@ -121,6 +121,7 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: '*-release'
@@ -135,4 +136,5 @@ jobs:
           test -f PetsUtility-Linux.AppImage
           test -f PetsUtility-macOS.dmg
           sha256sum PetsUtility-*.zip PetsUtility-Linux.AppImage PetsUtility-macOS.dmg > SHA256SUMS.txt
-          gh release create "$RELEASE_TAG" PetsUtility-*.zip PetsUtility-Linux.AppImage PetsUtility-macOS.dmg SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Pets Utility ${RELEASE_TAG#v}" --notes "Только штатные питомцы Codex, универсальные движения и расширенные настройки. Windows ZIP, Linux x64 AppImage (X11/XWayland), macOS Universal DMG. На macOS для первой установки может потребоваться «Открыть всё равно» в настройках безопасности; Developer ID/notarization отсутствуют. Автоматическая связка с Mini в переносимой оболочке не реализована."
+          node -e 'const n=require("./app/assets/release-notes.json"); console.log(n.items.map(x=>"- "+x).join("\n"))' > RELEASE_NOTES.md
+          gh release create "$RELEASE_TAG" PetsUtility-*.zip PetsUtility-Linux.AppImage PetsUtility-macOS.dmg SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --title "Pets Utility ${RELEASE_TAG#v}" --notes-file RELEASE_NOTES.md

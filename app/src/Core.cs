@@ -10,14 +10,14 @@ namespace ShifrDesk {
  public class Scene { public string Name {get;set;} public string Animation {get;set;} public int Seconds {get;set;} public Scene(){Name="Моя функция";Animation="waving";Seconds=5;} }
  public class Settings {
   public string PetName {get;set;} public string SelectedPetId {get;set;} public string SourcePath {get;set;} public double Size {get;set;} public double Opacity {get;set;}
-  public string UpdateRepository {get;set;}
+  public string UpdateRepository {get;set;} public bool AutoCheckUpdates {get;set;} public string LastSeenAppVersion {get;set;}
   public double Left {get;set;} public double Top {get;set;} public bool Topmost {get;set;} public bool FollowCursor {get;set;}
   public bool HoverJump {get;set;} public bool Welcome {get;set;} public bool ThinkBetweenTools {get;set;} public bool Auto {get;set;}
   public bool NativeDockEnabled {get;set;} public bool MoveMiniWithPet {get;set;} public long NativeWindowHandle {get;set;} public int NativeProcessId {get;set;}
   public double NativeRightOffset {get;set;} public double NativeBottomOffset {get;set;}
   public Dictionary<string,string> Bindings {get;set;} public List<Scene> Scenes {get;set;}
   public List<CustomAnimation> CustomAnimations {get;set;} public List<BehaviorRule> Rules {get;set;}
-  public Settings(){PetName="Питомец";SourcePath="";UpdateRepository="Artokl/Pets-Utility";Size=176;Opacity=1;Left=-10000;Top=-10000;Topmost=true;FollowCursor=true;HoverJump=true;Welcome=true;Auto=true;ThinkBetweenTools=false;NativeDockEnabled=true;MoveMiniWithPet=true;
+  public Settings(){PetName="Питомец";SourcePath="";UpdateRepository="Artokl/Pets-Utility";AutoCheckUpdates=true;LastSeenAppVersion="";Size=176;Opacity=1;Left=-10000;Top=-10000;Topmost=true;FollowCursor=true;HoverJump=true;Welcome=true;Auto=true;ThinkBetweenTools=false;NativeDockEnabled=true;MoveMiniWithPet=true;
    Bindings=new Dictionary<string,string>{{"idle","idle"},{"working","running"},{"thinking","review"},{"ready","review"},{"waiting","waiting"},{"failed","failed"},{"greeting","waving"},{"hover","jumping"},{"click","waving"},{"drag-right","running-right"},{"drag-left","running-left"},{"drag-up","idle"},{"drag-down","idle"}};Scenes=new List<Scene>();CustomAnimations=new List<CustomAnimation>();Rules=new List<BehaviorRule>();}
   public string Animation(string trigger){string value;return Bindings.TryGetValue(trigger,out value)?value:"idle";}
   public string ScopedAnimation(string trigger){string key=Animation(trigger);return key.StartsWith("anim_")&&!CustomAnimations.Any(a=>a!=null&&a.Id==key&&a.PetId==SelectedPetId)?new Settings().Animation(trigger):key;}

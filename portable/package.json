@@ -1,6 +1,6 @@
 {
   "name": "pets-utility",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Animated desktop pets with configurable reactions to Codex activity",
   "author": "Artokl",
   "main": "main.cjs",
@@ -19,16 +19,67 @@
   "build": {
     "appId": "io.github.artokl.petsutility",
     "productName": "Pets Utility",
-    "directories": {"output": "../outputs/portable"},
-    "files": ["main.cjs", "preload.cjs", "model.cjs", "renderer/**", "package.json"],
-    "extraResources": [
-      {"from": "../app/assets", "to": "assets", "filter": ["pets-utility-paw.png"]},
-      {"from": "../app/library", "to": "library", "filter": ["catalog.json", "BRIDGE.md", "pets/codex/**", "pets/dewey/**", "pets/fireball/**", "pets/hoots/**", "pets/rocky/**", "pets/seedy/**", "pets/stacky/**", "pets/bsod/**", "pets/null-signal/**"]},
-      {"from": "../app/settings.default.json", "to": "settings.default.json"}
+    "directories": {
+      "output": "../outputs/portable"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "model.cjs",
+      "renderer/**",
+      "package.json"
     ],
-    "linux": {"target": "AppImage", "category": "Utility", "icon": "../app/assets/pets-utility-paw.png", "artifactName": "PetsUtility-Linux.AppImage"},
-    "mac": {"target": "dmg", "category": "public.app-category.utilities", "icon": "../app/assets/pets-utility-paw.png", "identity": "-", "hardenedRuntime": true, "entitlements": "entitlements.mac.plist", "entitlementsInherit": "entitlements.mac.plist", "notarize": false, "artifactName": "PetsUtility-macOS.dmg"},
-    "dmg": {"sign": false},
+    "extraResources": [
+      {
+        "from": "../app/assets",
+        "to": "assets",
+        "filter": [
+          "pets-utility-paw.png",
+          "release-notes.json"
+        ]
+      },
+      {
+        "from": "../app/library",
+        "to": "library",
+        "filter": [
+          "catalog.json",
+          "BRIDGE.md",
+          "pets/codex/**",
+          "pets/dewey/**",
+          "pets/fireball/**",
+          "pets/hoots/**",
+          "pets/rocky/**",
+          "pets/seedy/**",
+          "pets/stacky/**",
+          "pets/bsod/**",
+          "pets/null-signal/**"
+        ]
+      },
+      {
+        "from": "../app/settings.default.json",
+        "to": "settings.default.json"
+      }
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "icon": "../app/assets/pets-utility-paw.png",
+      "artifactName": "PetsUtility-Linux.AppImage"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.utilities",
+      "icon": "../app/assets/pets-utility-paw.png",
+      "identity": "-",
+      "hardenedRuntime": true,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "notarize": false,
+      "artifactName": "PetsUtility-macOS.dmg"
+    },
+    "dmg": {
+      "sign": false
+    },
     "publish": null
   }
 }
