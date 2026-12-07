@@ -65,7 +65,7 @@ namespace ShifrDesk {
    Check(Object.ReferenceEquals(art.Frame("idle",0),art.Frame("idle",idleDuration))&&!Object.ReferenceEquals(art.Frame("idle",0),art.Frame("idle",1680)),"Native idle advances at the correct frame boundary and loops");
    Check(AnimationInfo.Find("running").Durations.Sum()==820&&AnimationInfo.Find("running-right").Durations.Sum()==1060,"Idle slowdown preserves working and walking speeds");
    FailureTests.Run(Check);
-   UpdateTests.Run(root,temp,Check);UpdateExperienceTests.Run(Check);
+   UpdateTests.Run(root,temp,Check);UpdateExperienceTests.Run(Check);CodexIntegrationTests.Run(Check);
    UniversalMotionTests.Run(root,Check);
    ExtensionTests.Run(temp,Check);
    DirectionalTests.Run(temp,Check);

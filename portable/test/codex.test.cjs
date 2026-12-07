@@ -1,0 +1,8 @@
+// Protocol lookup must follow the user's OS registration, not a known install directory.
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path');
+const C=require('../codex.cjs');
+test('Protocol handler can be installed in any registered folder',async()=>{const location=path.resolve('nonstandard','User Apps','Codex');let queried='';const status=await C.probe({getApplicationInfoForProtocol:async uri=>{queried=uri;return {name:'ChatGPT',path:location};}},file=>file===location);assert.equal(queried,'codex://threads/new');assert(status.available);});
+test('Linux desktop handler names do not need a particular spelling',async()=>{assert((await C.probe({getApplicationInfoForProtocol:async()=>({name:'user-custom.desktop',path:''})})).available);});
+test('A stale absolute executable or absent registration is unavailable',async()=>{const status=await C.probe({getApplicationInfoForProtocol:async()=>({name:'Codex',path:path.resolve('deleted','Codex')})},()=>false);assert(!status.available);assert(!((await C.probe({getApplicationInfoForProtocol:async()=>({name:'',path:''})})).available));assert(!((await C.probe({getApplicationInfoForProtocol:async()=>{throw Error('No handler');}})).available));assert(status.message.includes('Питомец работает самостоятельно'));assert(C.missing.includes('Запрос сохранён'));});
+test('Protocol handoff preserves Unicode and prompt delimiters',()=>{const prompt='Имя & ? # +\nОписание 💜';const uri=new URL(C.uri(prompt));assert.equal(uri.protocol,'codex:');assert.equal(uri.hostname,'threads');assert.equal(uri.pathname,'/new');assert.equal(uri.searchParams.get('prompt'),prompt);});
