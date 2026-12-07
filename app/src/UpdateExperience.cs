@@ -4,7 +4,8 @@ namespace ShifrDesk {
  public static class UpdateExperience {
   public static bool BeginVersion(Settings settings,string version){bool first=settings.LastSeenAppVersion!=version;settings.LastSeenAppVersion=version;return first;}
   public static ReleaseInfo Newer(IEnumerable<ReleaseInfo> releases,string installed){return releases.Where(r=>r.Version>new Version(installed)).OrderByDescending(r=>r.Version).FirstOrDefault();}
-  public static string[] Notes(string root,string version){try{var notes=new JavaScriptSerializer().Deserialize<ReleaseNotes>(File.ReadAllText(Path.Combine(root,"assets/release-notes.json")));if(notes.version==version&&notes.items!=null)return notes.items.Take(5).ToArray();}catch{}return new[]{"Установлена новая версия Pets Utility."};}
+  public static string[] ReleaseItems(string notes){var items=(notes??"").Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).Select(line=>line.Trim().TrimStart('-','*','•','#',' ').Trim()).Where(line=>line.Length>0).ToArray();return items.Length>0?items:new[]{"В этом релизе нет описания изменений."};}
+  public static string[] Notes(string root,string version){try{var notes=new JavaScriptSerializer().Deserialize<ReleaseNotes>(File.ReadAllText(Path.Combine(root,"assets/release-notes.json")));if(notes.version==version&&notes.items!=null)return notes.items.ToArray();}catch{}return new[]{"Установлена новая версия Pets Utility."};}
  }
  public partial class ControlWindow {
   System.Windows.Threading.DispatcherTimer backgroundUpdates;

@@ -1,6 +1,6 @@
 {
   "name": "pets-utility",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Animated desktop pets with configurable reactions to Codex activity",
   "author": "Artokl",
   "main": "main.cjs",

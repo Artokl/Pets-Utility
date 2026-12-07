@@ -52,7 +52,7 @@ test('All generation handoffs retain their brief without Codex and can retry aft
   await assert.rejects(f.invoke('open-draft'),/Codex не найден/);assert.equal(f.opened.length,0);assert(fs.existsSync(draft.file),'missing Codex must not discard the request');
   await f.invoke('copy-draft');assert.equal(f.app.copied,draft.prompt);
  }
- f.app.getApplicationInfoForProtocol=async()=>({name:'Codex',path:''});await f.invoke('open-draft');assert.equal(f.opened.length,1);assert(f.opened[0].startsWith('codex://threads/new?prompt='));
+ const executable=path.join(f.run('root'),'Codex');fs.writeFileSync(executable,'fixture');f.app.getApplicationInfoForProtocol=async()=>({name:'Codex',path:executable});await f.invoke('open-draft');assert.equal(f.opened.length,1);assert(f.opened[0].startsWith('codex://threads/new?prompt='));
 });
 
 test('A release published while hidden in the tray gets a system notification without opening the panel',async t=>{
