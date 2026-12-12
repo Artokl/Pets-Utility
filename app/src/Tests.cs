@@ -71,6 +71,9 @@ namespace ShifrDesk {
    DirectionalTests.Run(temp,Check);
    AssetReloadTests.Run(root,temp,Check);
    DockDragTests.Run(Check);
+#if !MINI_LAB
+   MiniReleaseTests.Run(Check);
+#endif
    var report=new {ok=true,tests=passed.Count,passed=passed};File.WriteAllText(System.IO.Path.Combine(root,"self-test-report.json"),new JavaScriptSerializer().Serialize(report),Encoding.UTF8);return 0;
   }catch(Exception e){File.WriteAllText(System.IO.Path.Combine(root,"self-test-report.json"),new JavaScriptSerializer().Serialize(new{ok=false,error=e.ToString(),passed=passed}),Encoding.UTF8);return 1;}}
  }

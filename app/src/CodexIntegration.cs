@@ -8,7 +8,7 @@ namespace ShifrDesk {
   public const string FailedMessage="Не удалось открыть Codex. Запрос сохранён — нажми «Скопировать запрос» и отправь его вручную. Проверь установку приложения и регистрацию ссылок codex://.";
   public const string MissingMessage="Codex не найден или не зарегистрирован для ссылок codex://. Питомец работает самостоятельно. Запрос сохранён — его можно скопировать и отправить после установки Codex.";
   [DllImport("Shlwapi.dll",CharSet=CharSet.Unicode)]static extern int AssocQueryString(uint flags,uint type,string association,string extra,StringBuilder output,ref uint length);
-  static string Association(uint type){try{uint count=32768;var value=new StringBuilder((int)count);return AssocQueryString(0x11540,type,"codex",null,value,ref count)==0?value.ToString():"";}catch{return "";}}
+  internal static string Association(uint type){try{uint count=32768;var value=new StringBuilder((int)count);return AssocQueryString(0x11540,type,"codex",null,value,ref count)==0?value.ToString():"";}catch{return "";}}
   [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]static extern int GetPackagesByPackageFamily(string family,ref uint count,IntPtr names,ref uint bufferLength,IntPtr buffer);
   [DllImport("kernel32.dll",CharSet=CharSet.Unicode)]static extern int GetPackagePathByFullName(string name,ref uint length,StringBuilder path);
   public static bool InstalledPackage(string appId){IntPtr names=IntPtr.Zero,buffer=IntPtr.Zero;try{
