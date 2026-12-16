@@ -53,6 +53,11 @@ namespace MiniLab {
                 if(found==null){
                     string id=ActiveChat.Id(DesktopRoute.Read(home));
                     if(id==""||!ActiveChat.MainChat(selected,id))return view;
+                    // A resumed thread can have a new journal under the same ID.
+                    foreach(var stale in entries.Where(e=>e.Id==id).ToArray()){
+                        stale.Reader.Dispose();
+                        entries.Remove(stale);
+                    }
                     found=new Entry{Reader=new RolloutReader(selected),Id=id};
                 }
                 entries.Remove(found);
